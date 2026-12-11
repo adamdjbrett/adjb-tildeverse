@@ -16,6 +16,16 @@ if (!ptMonoFace.test(omgCss)) throw new Error("omg.css: PT Mono Latin @font-face
 const ptMono = (await readFile("omglol/pt-mono-latin.woff2")).toString("base64");
 const css = await minify(omgCss.replace(ptMonoFace, () => `font-display: block;\n\tsrc: url(data:font/woff2;base64,${ptMono})`), "css");
 const js = await minify(await readFile("src/public/omg.js", "utf8"), "js");
+
+// omg.lol turns {word} into an icon and weblog.lol turns [[...]] into a link, even inside
+// <script> and <style>, so the inlined code must never contain either.
+const platformSafe = (code, what) => {
+	const hit = code.match(/\{[A-Za-z][\w-]*\}|\[\[|\]\]/);
+	if (hit) throw new Error(`${what}: minified output contains "${hit[0]}", which omg.lol rewrites`);
+	return code;
+};
+platformSafe(css, "omg.css");
+platformSafe(js, "omg.js");
 await writeFile("src/public/omg.min.css", `${css}\n`);
 await writeFile("src/public/omg.min.js", `${js}\n`);
 
@@ -34,7 +44,7 @@ for (const file of ["head.html", "profile.html", "weblog-post.html", "weblog-pag
 	let out = source.replace(cssTag, () => cssInline).replace(jsTag, () => jsInline);
 	// Minify the page's own <style> blocks too (the inlined one is already minified).
 	for (const [block, body] of out.matchAll(/<style>([\s\S]*?)<\/style>/g)) {
-		if (body !== css) { const min = await minify(body, "css"); out = out.replace(block, () => `<style>${min}</style>`); }
+		if (body !== css) { const min = platformSafe(await minify(body, "css"), `omglol/${file} <style>`); out = out.replace(block, () => `<style>${min}</style>`); }
 	}
 	await writeFile(`omglol/dist/${file}`, out);
 }

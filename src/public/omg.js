@@ -3,17 +3,19 @@
 // scripts/build-omglol.mjs inlines it into each omg.lol page. The nav goes in as soon as <body>
 // has its first element, before anything paints, so it never pushes the page down.
 (() => {
-	const links = [
-		["https://adjb.lol/", "~/home"],
-		["https://adjb.weblog.lol/about", "about"],
-		["https://adjb.lol/now", "now"],
-		["https://notes.adjb.lol/", "notes"],
-		["https://adjb.status.lol/", "status"],
-		["https://adjb.weblog.lol/", "weblog"],
-		["https://adjb.some.pics/", "pics"],
-		["https://term.adjb.lol/", "term"],
-		["https://www.adamdjbrett.com/", "adamdjbrett.com"],
-	];
+	// href -> label. Kept free of `[[`, `]]` and `{word}` once minified: omg.lol and weblog.lol
+	// treat those as their own tags inside the page (build-omglol.mjs checks).
+	const links = {
+		"https://adjb.lol/": "~/home",
+		"https://adjb.weblog.lol/about": "about",
+		"https://adjb.lol/now": "now",
+		"https://notes.adjb.lol/": "notes",
+		"https://adjb.status.lol/": "status",
+		"https://adjb.weblog.lol/": "weblog",
+		"https://adjb.some.pics/": "pics",
+		"https://term.adjb.lol/": "term",
+		"https://www.adamdjbrett.com/": "adamdjbrett.com",
+	};
 	// Other addresses that serve the same page
 	const alias = {
 		"www.adjb.lol": "adjb.lol",
@@ -25,7 +27,7 @@
 
 	// The longest matching link is the current one, so /now beats the home link.
 	let current = "";
-	for (const [href] of links) {
+	for (const href of Object.keys(links)) {
 		const url = new URL(href);
 		if (url.hostname === host && withSlash(location.pathname).startsWith(withSlash(url.pathname)) && href.length > current.length) {
 			current = href;
@@ -35,7 +37,7 @@
 	const nav = document.createElement("nav");
 	nav.className = "adjb-nav";
 	nav.setAttribute("aria-label", "adjb sites");
-	for (const [href, label] of links) {
+	for (const [href, label] of Object.entries(links)) {
 		const a = Object.assign(document.createElement("a"), { href, textContent: label });
 		if (href === current) a.setAttribute("aria-current", "page");
 		nav.append(a);
@@ -59,7 +61,7 @@
 	// the status text).
 	const fix = () => {
 		if (!document.querySelector('link[rel="canonical"]')) {
-			document.head.append(Object.assign(document.createElement("link"), { rel: "canonical", href: `https://${host}${location.pathname}` }));
+			document.head.append(Object.assign(document.createElement("link"), { rel: "canonical", href: "https://" + host + location.pathname }));
 		}
 		document.querySelector("#verification:not([aria-label])")?.setAttribute("aria-label", "Verified omg.lol address");
 		for (const a of document.querySelectorAll('a[aria-hidden="true"]')) a.tabIndex = -1;
@@ -90,7 +92,7 @@
 					const width = Math.ceil((column.clientWidth * devicePixelRatio) / 160) * 160;
 					for (const img of t.content.querySelectorAll('img[src^="https://cdn.some.pics/"]')) {
 						const src = img.getAttribute("src");
-						if (width && /\.(jpe?g|png)$/i.test(src)) img.src = `${src}?width=${width}&format=webp`;
+						if (width && /\.(jpe?g|png)$/i.test(src)) img.src = src + "?width=" + width + "&format=webp";
 					}
 					div.replaceChildren(t.content);
 				},
