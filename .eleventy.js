@@ -81,6 +81,22 @@ module.exports = function (eleventyConfig) {
     return `<style>${css}</style>`;
   });
 
+  // The shared omg.lol look, minified by adamdjbrett-v3 (scripts/build-omglol.mjs). Inlined so the
+  // page has no render-blocking request; if the fetch fails the template links the files instead.
+  eleventyConfig.addGlobalData("omg", async () => {
+    try {
+      const get = async (file) => {
+        const res = await fetch(`https://www.adamdjbrett.com/${file}`);
+        if (!res.ok) throw new Error(`${file}: ${res.status}`);
+        return (await res.text()).trim();
+      };
+      return { css: await get("css/omg.min.css"), js: await get("js/omg.min.js") };
+    } catch (error) {
+      console.warn(`[omg] linking omg.css/omg.js instead of inlining: ${error.message}`);
+      return null;
+    }
+  });
+
   eleventyConfig.addGlobalData("build", {
     eleventyVersion,
     createdAt: getCreationDateIso(),

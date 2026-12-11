@@ -75,8 +75,13 @@ layout: null
     <link rel="me" href="https://github.com/adamdjbrett" />
     <link rel="me" href="https://orcid.org/0009-0004-6725-8425" />
     {% inlineCss "src/assets/css/terminal.min.css" | safe %}
+    {%- if omg %}
+    <style>{{ omg.css | safe }}</style>
+    <script>{{ omg.js | safe }}</script>
+    {%- else %}
     <link rel="stylesheet" href="https://www.adamdjbrett.com/css/omg.css" />
     <script src="https://www.adamdjbrett.com/js/omg.js" defer></script>
+    {%- endif %}
   </head>
   <body class="terminal">
     <a class="skip-link" href="#main">Skip to main content</a>
