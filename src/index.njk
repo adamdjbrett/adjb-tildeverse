@@ -9,8 +9,10 @@ layout: null
     <title>{{ site.title }}</title>
     <meta name="description" content="{{ site.description }}" />
     <link rel="canonical" href="{{ site.url }}/" />
-    <meta name="theme-color" content="#fffbf7" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#1c0a1c" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="author" content="{{ site.author }}" />
+    <meta name="fediverse:creator" content="@adjb@hcommons.social" />
     <meta name="proven-verification" content="provenfbaa47">
     <meta property="og:type" content="website" />
     <meta property="og:title" content="{{ site.title }}" />
@@ -25,48 +27,93 @@ layout: null
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "{{ site.contact.name }}",
-        "jobTitle": "{{ site.contact.jobTitle }}",
-        "telephone": "{{ site.contact.telephone }}",
-        "email": "{{ site.contact.email }}",
-        "url": "{{ site.url }}",
-        "sameAs": [{% for profile in site.contact.sameAs %}"{{ profile }}"{% if not loop.last %}, {% endif %}{% endfor %}],
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "{{ site.contact.address.streetAddress }}",
-          "addressLocality": "{{ site.contact.address.addressLocality }}",
-          "addressRegion": "{{ site.contact.address.addressRegion }}",
-          "postalCode": "{{ site.contact.address.postalCode }}",
-          "addressCountry": "{{ site.contact.address.addressCountry }}"
-        }
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "{{ site.url }}/#website",
+            "url": "{{ site.url }}/",
+            "name": "~adjb",
+            "description": "{{ site.description }}",
+            "author": { "@id": "https://www.adamdjbrett.com#person" },
+            "about": { "@id": "https://www.adamdjbrett.com#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://www.adamdjbrett.com#person",
+            "name": "{{ site.contact.name }}",
+            "jobTitle": "{{ site.contact.jobTitle }}",
+            "telephone": "{{ site.contact.telephone }}",
+            "email": "{{ site.contact.email }}",
+            "url": "https://www.adamdjbrett.com/",
+            "sameAs": [{% for profile in site.contact.sameAs %}"{{ profile }}"{% if not loop.last %}, {% endif %}{% endfor %}],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "{{ site.contact.address.streetAddress }}",
+              "addressLocality": "{{ site.contact.address.addressLocality }}",
+              "addressRegion": "{{ site.contact.address.addressRegion }}",
+              "postalCode": "{{ site.contact.address.postalCode }}",
+              "addressCountry": "{{ site.contact.address.addressCountry }}"
+            }
+          }
+        ]
       }
     </script>
 
-    <link rel="icon" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="https://www.adamdjbrett.com/assets/img/logo.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="https://www.adamdjbrett.com/assets/img/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://www.adamdjbrett.com/assets/img/apple-touch-icon.png" />
+    <link rel="me" href="https://www.adamdjbrett.com/" />
+    <link rel="me" href="https://adjb.lol/" />
+    <link rel="me" href="https://adjb.omg.lol/" />
+    <link rel="me" href="https://notes.adjb.lol/" />
+    <link rel="me" href="https://adjb.status.lol/" />
+    <link rel="me" href="https://adjb.weblog.lol/" />
+    <link rel="me" href="https://adjb.proven.lol/" />
+    <link rel="me" href="https://hcommons.social/@adjb" />
+    <link rel="me" href="https://social.lol/@adjb" />
+    <link rel="me atproto" href="https://bsky.app/profile/adjb.co" />
+    <link rel="me" href="https://github.com/adamdjbrett" />
+    <link rel="me" href="https://orcid.org/0009-0004-6725-8425" />
     {% inlineCss "src/assets/css/terminal.min.css" | safe %}
+    <link rel="stylesheet" href="https://www.adamdjbrett.com/css/omg.css" />
+    <script src="https://www.adamdjbrett.com/js/omg.js" defer></script>
   </head>
   <body class="terminal">
     <a class="skip-link" href="#main">Skip to main content</a>
-    <header class="intro">
-      <h1>{{ site.title }}</h1>
-      <p>Adam DJ Brett is an educator, researcher, and web developer—Operations Manager with the American Indian Law Alliance—decoding religion through digital humanities and critical Indigenous studies (PhD in Religion, Syracuse University).</p>
-    </header>
+    <div class="tty">
+      <div class="tty-bar" aria-hidden="true"><i></i><i></i><i></i>adjb@term: ~</div>
+      <main id="main" class="tty-body">
+        <p class="motd">Welcome to term.adjb.lol (last deployed {{ build.deployedAt | ymd }})</p>
 
-    <main id="main">
-      <section>
-        <h2>Connect with Me</h2>
-        <nav class="links" aria-label="Primary links">
-          <a href="https://adjb.lol" rel="me">adjb.lol</a>
-          <a href="https://adamdjbrett.com" rel="me">main site:adamdjbrett.com</a>
-          <a href="https://www.adjb.lol/now">now</a>
-          <a href="https://adjb.status.lol/">status page</a>
-          <a href="https://lemma.pub/@adjb.co" rel="me">Spine & Style Book Reviews</a>
-          <a href="https://adamdjbrett.com/connect/">social media profiles</a>
-          <a href="https://home.omg.lol/referred-by/adjb">Join omg.lol</a>
-          <a href="https://gen.xyz/a/143711" rel="me">xyz referral code </a>
+        <p class="cmd">whoami</p>
+        <h1>{{ site.title }}</h1>
+        <p>Adam DJ Brett is an educator, researcher, and web developer—Operations Manager with the American Indian Law Alliance—decoding religion through digital humanities and critical Indigenous studies (PhD in Religion, Syracuse University).</p>
+
+        <h2 class="cmd">ls ~/links</h2>
+        <nav aria-label="Primary links">
+          <ul class="ls">
+            <li><a href="https://www.adamdjbrett.com/" rel="me">adamdjbrett.com</a> <span>main site</span></li>
+            <li><a href="https://adjb.lol/" rel="me">adjb.lol</a> <span>profile</span></li>
+            <li><a href="https://adjb.lol/now">now</a> <span>what I am doing now</span></li>
+            <li><a href="https://adjb.weblog.lol/" rel="me">weblog</a> <span>longer posts</span></li>
+            <li><a href="https://notes.adjb.lol/" rel="me">notes</a> <span>short journal entries</span></li>
+            <li><a href="https://adjb.status.lol/" rel="me">status</a> <span>status updates</span></li>
+            <li><a href="https://adjb.some.pics/">pics</a> <span>pictures</span></li>
+            <li><a href="https://lemma.pub/@adjb.co" rel="me">book-reviews</a> <span>Spine &amp; Style Book Reviews</span></li>
+            <li><a href="https://www.adamdjbrett.com/connect/">connect</a> <span>social media profiles</span></li>
+            <li><a href="https://home.omg.lol/referred-by/adjb">join-omg.lol</a> <span>get your own omg.lol address</span></li>
+            <li><a href="https://gen.xyz/a/143711">xyz-referral</a> <span>xyz referral code</span></li>
+          </ul>
         </nav>
-      </section>
+
+        <h2 class="cmd">cat colophon.txt</h2>
+        <footer>
+          Made using terminal.css by <a href="https://radoslawkoziel.pl/">panr</a>. Derived from <a href="https://github.com/panr/hugo-theme-terminal">Terminal</a> theme. Source code on <a href="https://github.com/panr/terminal-css/">Github</a>. Built here for nostalgic reasons by <a href="https://www.adamdjbrett.com/">Adam DJ Brett</a>. Built with <a href="https://11ty.dev">11ty</a> v{{ build.eleventyVersion }}. Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons CC-BY-SA</a>.
+        </footer>
+
+        <p class="cmd"><span class="cursor" aria-hidden="true"></span></p>
+      </main>
+    </div>
 
       <div class="h-card" style="display: none;">
         <span class="p-name">{{ site.contact.name }}</span>
@@ -79,7 +126,7 @@ layout: null
           height="96"
           loading="lazy"
         />
-        <a class="u-url" href="{{ site.url }}" rel="me">Website</a>
+        <a class="u-url" href="https://www.adamdjbrett.com/" rel="me">Website</a>
         <a class="u-email" href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>
         <a class="p-tel" href="tel:+18177600292">{{ site.contact.telephone }}</a>
         <span class="p-adr h-adr">
@@ -90,10 +137,5 @@ layout: null
           <span class="p-country-name">{{ site.contact.address.addressCountry }}</span>
         </span>
       </div>
-    </main>
-
-    <footer>
-      Made using terminal.css by <a href="https://radoslawkoziel.pl/">panr</a>. Derived from <a href="https://github.com/panr/hugo-theme-terminal">Terminal</a> theme. Source code on <a href="https://github.com/panr/terminal-css/">Github</a>. Built here for nostalgic reasons by <a href="https://adamdjbrett.com">Adam DJ Brett</a>. Built with <a href="https://11ty.dev">11ty</a> v{{ build.eleventyVersion }}. Licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons CC-BY-SA</a> {{ build.deployedAt | ymd }}.
-    </footer>
   </body>
 </html>

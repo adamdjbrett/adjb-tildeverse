@@ -1,7 +1,7 @@
 :root {
-  --background: #fffbf7;
-  --foreground: #45372b;
-  --accent: #9f3d06;
+  --background: #1c0a1c;
+  --foreground: #f6e6e0;
+  --accent: #ffa270;
   --radius: 0;
   --font-size: 1rem;
   --line-height: 1.54em;
@@ -72,35 +72,107 @@ table {
 }
 
 :root {
-  --page-max: 72ch;
+  --page-max: 80ch;
 }
 
 body {
   max-width: var(--page-max);
-  margin: 2.5rem auto;
-  padding: 0 1rem;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
 }
 
-.intro {
-  margin-bottom: 2rem;
+/* Terminal window */
+.tty {
+  border: 1px solid #d44500;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgb(14 4 14 / 0.85);
+  box-shadow: 0 0 40px rgb(255 95 26 / 0.18);
 }
 
-.links {
+.tty-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.75rem;
+  background: #2e0f2e;
+  border-bottom: 1px solid #d44500;
+  color: #cfaab8;
+  font-size: 0.85rem;
+}
+
+.tty-bar i {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: #d44500;
+}
+
+.tty-bar i:nth-child(2) { background: #ffd75e; }
+.tty-bar i:nth-child(3) { background: #ffa270; margin-right: 0.5rem; }
+
+.tty-body {
+  padding: 1rem 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.tty-body h1, .tty-body h2, .tty-body p, .tty-body ul {
+  margin: 0.4rem 0;
+}
+
+.tty-body h1 { font-size: 1.45rem; }
+
+.cmd {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.tty-body .cmd { margin-top: 1.75rem; }
+
+.cmd::before {
+  content: "adjb@term:~$ ";
+  color: #ff5f1a;
+}
+
+.motd, .ls span, .tty-body footer {
+  color: #cfaab8;
+}
+
+.ls {
+  list-style: none;
+  padding: 0;
+}
+
+.ls li {
   display: grid;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
+  grid-template-columns: 20ch 1fr;
+  gap: 0 2ch;
+  margin: 0;
+  padding: 0.15rem 0;
 }
 
-.links a {
+@media (max-width: 34rem) {
+  .ls li { grid-template-columns: 1fr; padding: 0.35rem 0; }
+}
+
+.tty-body footer {
+  margin: 0.4rem 0;
+  font-size: 0.9rem;
+}
+
+.cursor {
   display: inline-block;
-  padding: 0.25rem 0;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: #ff5f1a;
+  animation: blink 1s steps(1) infinite;
 }
 
-footer {
-  margin-top: 3rem;
-  border-top: 1px dashed var(--foreground);
-  padding-top: 1rem;
-  font-size: 0.95rem;
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
 }
 
 .skip-link {
