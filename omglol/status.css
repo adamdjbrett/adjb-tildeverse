@@ -1,0 +1,57 @@
+/* adjb.status.lol: the bio and each status as a terminal window, like term.adjb.lol.
+   Colours, fonts and nav come from https://term.adjb.lol/public/omg.css */
+
+body main { margin-top: 0; }
+
+/* Window frame */
+body #info #bio,
+#statuses a.card {
+	padding: 0;
+	overflow: hidden;
+	border: 1px solid var(--a-border, #d44500) !important;
+	border-radius: 8px;
+	background: #0e040e !important;
+}
+
+/* Title bar with three dots */
+body #info #bio::before,
+#statuses a.card::before {
+	content: "adjb@status:~$ cat bio.md";
+	display: block;
+	flex: 0 0 100%;
+	padding: 0.45rem 0.75rem 0.45rem 4.25rem;
+	border-bottom: 1px solid var(--a-border, #d44500);
+	background:
+		radial-gradient(circle at 1.1rem 50%, var(--a-border, #d44500) 0.33rem, transparent 0.38rem),
+		radial-gradient(circle at 2.2rem 50%, var(--a-hover, #ffd75e) 0.33rem, transparent 0.38rem),
+		radial-gradient(circle at 3.3rem 50%, var(--a-link, #ffa270) 0.33rem, transparent 0.38rem),
+		var(--a-panel, #2e0f2e);
+	color: var(--a-muted, #cfaab8);
+	font-size: 0.85rem;
+	line-height: 1.5;
+	text-align: left;
+}
+#statuses a.card::before { content: "adjb@status:~$"; }
+
+/* Bio */
+body #info #bio p { margin: 1rem 1.1rem; overflow-wrap: anywhere; }
+body #info #bio p:last-child {
+	color: var(--a-muted, #cfaab8) !important;
+	font-size: 0.85rem;
+}
+
+/* Statuses */
+#statuses a.card .box { padding: 0.75rem 1rem; min-width: 0; overflow-wrap: anywhere; }
+/* The emoji column has an inline 1em width, too narrow for its 1.5em image */
+#statuses a.card .box:first-of-type { flex: 0 0 auto !important; }
+
+.footer { color: var(--a-muted, #cfaab8); }
+
+@media (max-width: 500px) {
+	#statuses a.card .box { padding: 0.6rem 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#statuses a.card, #info .button { transition: none; }
+	#statuses a.card:hover, #info .button:hover, #info .button:active { transform: none; }
+}

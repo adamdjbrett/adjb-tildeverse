@@ -58,6 +58,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets/css": "assets/css" });
   eleventyConfig.addPassthroughCopy({ "src/favicon.png": "favicon.png" });
   eleventyConfig.addPassthroughCopy({ "src/og-image.png": "og-image.png" });
+  // The omg.lol family's shared look and icons, at https://term.adjb.lol/public/.
+  eleventyConfig.addPassthroughCopy({ "src/public": "public" });
 
   eleventyConfig.addFilter("readableDate", (dateObj) => {
     return DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("yyyy-LL-dd");
@@ -80,21 +82,9 @@ module.exports = function (eleventyConfig) {
     const css = fs.readFileSync(fullPath, "utf8");
     return `<style>${css}</style>`;
   });
-
-  // The shared omg.lol look, minified by adamdjbrett-v3 (scripts/build-omglol.mjs). Inlined so the
-  // page has no render-blocking request; if the fetch fails the template links the files instead.
-  eleventyConfig.addGlobalData("omg", async () => {
-    try {
-      const get = async (file) => {
-        const res = await fetch(`https://www.adamdjbrett.com/${file}`);
-        if (!res.ok) throw new Error(`${file}: ${res.status}`);
-        return (await res.text()).trim();
-      };
-      return { css: await get("css/omg.min.css"), js: await get("js/omg.min.js") };
-    } catch (error) {
-      console.warn(`[omg] linking omg.css/omg.js instead of inlining: ${error.message}`);
-      return null;
-    }
+  eleventyConfig.addShortcode("inlineJs", (filePath) => {
+    const js = fs.readFileSync(path.join(__dirname, String(filePath)), "utf8");
+    return `<script>${js}</script>`;
   });
 
   eleventyConfig.addGlobalData("build", {

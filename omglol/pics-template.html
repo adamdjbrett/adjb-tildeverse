@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>{title}</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:site_name" content="Adam DJ Brett’s Pictures">
+<meta property="og:title" content="{title}">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<!-- if:landing -->
+<meta name="description" content="Pictures from Adam DJ Brett.">
+<meta property="og:description" content="Pictures from Adam DJ Brett.">
+<meta property="og:image" content="https://profiles.cache.lol/adjb/picture">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ImageGallery","@id":"https://adjb.some.pics/#gallery","url":"https://adjb.some.pics/","name":"Adam DJ Brett’s Pictures","description":"Pictures from Adam DJ Brett.","author":{"@type":"Person","@id":"https://www.adamdjbrett.com#person","name":"Adam DJ Brett","url":"https://www.adamdjbrett.com/"}}</script>
+<!-- endif:landing -->
+<!-- if:picture -->
+<meta name="description" content="{description}">
+<meta property="og:description" content="{description}">
+<meta property="og:image" content="{preview-image-url}">
+<!-- endif:picture -->
+<link rel="alternate" type="application/rss+xml" title="RSS feed" href="/rss">
+<link rel="preconnect" href="https://cdn.some.pics">
+<style>
+/* Gallery layout, plus plain colors in case omg.css does not load */
+html { background: #1c0a1c; }
+body { max-width: 70rem; margin: 0 auto; padding: 0 1.25rem 4rem; color: #f6e6e0; font: 16px/1.7 ui-monospace, Menlo, Consolas, monospace; }
+a { color: #ffa270; }
+header { border-bottom: 1px dashed #d44500; margin-bottom: 2rem; }
+#site-title { font-size: 1.5rem; }
+.pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; }
+.pics img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid #451445; }
+.pics a:hover img, .pics a:focus-visible img { border-color: #d44500; }
+figure { max-width: 46rem; margin: 0 auto; overflow-wrap: break-word; }
+figure img { max-width: 100%; height: auto; border: 2px solid #d44500; }
+footer { border-top: 1px dashed #d44500; margin-top: 3rem; font-size: 0.9rem; }
+</style>
+<!-- adjb shared head: same block on profile, statuslog, journal and weblog -->
+<meta name="author" content="Adam DJ Brett">
+<meta name="fediverse:creator" content="@adjb@hcommons.social">
+<meta name="theme-color" content="#1c0a1c">
+<meta name="proven-verification" content="proven53725f">
+<link rel="icon" type="image/svg+xml" href="https://term.adjb.lol/public/logo.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="https://term.adjb.lol/public/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://term.adjb.lol/public/apple-touch-icon.png">
+<link rel="me" href="https://www.adamdjbrett.com/">
+<link rel="me" href="https://adjb.lol/">
+<link rel="me" href="https://adjb.omg.lol/">
+<link rel="me" href="https://notes.adjb.lol/">
+<link rel="me" href="https://adjb.status.lol/">
+<link rel="me" href="https://adjb.weblog.lol/">
+<link rel="me" href="https://term.adjb.lol/">
+<link rel="me" href="https://adjb.proven.lol/">
+<link rel="me" href="https://hcommons.social/@adjb">
+<link rel="me" href="https://social.lol/@adjb">
+<link rel="me atproto" href="https://bsky.app/profile/adjb.co">
+<link rel="me" href="https://github.com/adamdjbrett">
+<link rel="me" href="https://orcid.org/0009-0004-6725-8425">
+<link rel="stylesheet" href="https://term.adjb.lol/public/omg.css">
+</head>
+<body class="adjb-pics">
+<script src="https://term.adjb.lol/public/omg.js" defer></script>
+
+<header>
+<p id="site-title"><a href="/">Adam DJ Brett’s Pictures</a></p>
+</header>
+
+<main>
+<!-- if:landing -->
+{tag-header}
+<div class="pics">
+<!-- foreach:picture -->
+<a href="{picture-page-url}"><img loading="lazy" src="{picture-url}?width=500" alt="{alt}"></a>
+<!-- endforeach:picture -->
+</div>
+<script>/* The first picture is the largest paint: load it now, not lazily. */ const first = document.querySelector(".pics img"); if (first) { first.loading = "eager"; first.fetchPriority = "high"; }</script>
+<!-- endif:landing -->
+<!-- if:picture -->
+<figure>
+<a href="{picture-url}"><img src="{picture-url}" alt="{alt}"></a>
+<figcaption>
+{description-markdown}
+<p>{relative-timestamp}</p>
+{tags}
+</figcaption>
+</figure>
+<!-- endif:picture -->
+</main>
+
+<footer>
+<p><a href="https://adjb.lol/">adjb.lol</a> · <a href="https://www.adamdjbrett.com/">adamdjbrett.com</a> · <a href="/rss">RSS</a> · Powered by <a href="https://some.pics/">some.pics</a></p>
+</footer>
+
+</body>
+</html>

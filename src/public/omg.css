@@ -1,0 +1,171 @@
+/* Terminal look shared by adjb.lol, /now, notes.adjb.lol, adjb.status.lol,
+   adjb.weblog.lol, adjb.some.pics and term.adjb.lol, served from https://term.adjb.lol/public/.
+   !important is there to beat the platforms' own stylesheets.
+   PT Mono's Latin file is below; scripts/build-omglol.mjs embeds it in the inlined copies, and
+   omg.js adds the Latin Extended file after the page loads, so no font download delays paint. */
+
+@font-face {
+	font-family: "PT Mono";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url(https://fonts.gstatic.com/s/ptmono/v13/9oRONYoBnWILk-9AnC8zMw.woff2) format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+	color-scheme: dark;
+	--a-bg: #1c0a1c;
+	--a-panel: #2e0f2e;
+	--a-line: #451445;
+	--a-border: #d44500;
+	--a-text: #f6e6e0;
+	--a-heading: #fff;
+	--a-muted: #cfaab8;
+	--a-link: #ffa270;
+	--a-hover: #ffd75e;
+	--a-accent: #ff5f1a;
+	--a-glow: rgb(255 95 26 / 0.35);
+	--a-mono: "PT Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Base */
+html { background: radial-gradient(ellipse at top, var(--a-panel) 0%, var(--a-bg) 70%) fixed, var(--a-bg) !important; }
+body {
+	background: transparent !important;
+	color: var(--a-text) !important;
+	font-family: var(--a-mono) !important;
+	line-height: 1.7;
+	text-shadow: 0 0 18px var(--a-glow);
+}
+/* scanlines */
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 999;
+	pointer-events: none;
+	background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.18) 0 1px, transparent 1px 3px);
+}
+h1, h2, h3, h4, h5, h6 {
+	color: var(--a-heading) !important;
+	font-family: var(--a-mono) !important;
+	line-height: 1.3;
+}
+a:link, a:visited {
+	color: var(--a-link) !important;
+	text-decoration-color: var(--a-border) !important;
+	text-underline-offset: 3px;
+}
+a:hover, a:focus-visible { color: var(--a-hover) !important; }
+:focus-visible { outline: 2px solid var(--a-hover); outline-offset: 3px; }
+hr { border: 0; border-top: 1px dashed var(--a-border); background: none; height: 0; }
+blockquote { border-left: 3px solid var(--a-border); margin-left: 0; padding-left: 1rem; color: var(--a-muted); }
+code { background: #140714; border: 1px solid var(--a-line); padding: 0.1rem 0.3rem; }
+/* Pictures never overflow their column; width/height attributes keep their space while loading. */
+img { max-width: 100%; height: auto; }
+input, textarea, select { background: var(--a-panel); color: var(--a-text); border: 1px solid var(--a-border); font: inherit; }
+
+/* Blinking cursor after each page title */
+#name::after, #site-title::after, .weblog-title::after {
+	content: "_";
+	color: var(--a-accent);
+	animation: a-blink 1s steps(1) infinite;
+}
+@keyframes a-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+	#name::after, #site-title::after, .weblog-title::after { animation: none; }
+}
+
+/* Shared nav, added by omg.js */
+.adjb-nav {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.35rem 1.1rem;
+	margin: 0 0 2rem;
+	padding: 0.75rem 0.5rem;
+	border-bottom: 1px dashed var(--a-border);
+	font: 400 0.9rem/1.5 var(--a-mono);
+}
+.adjb-nav a { text-decoration: none !important; border: 0 !important; }
+.adjb-nav a::before { content: "> "; color: var(--a-accent); }
+.adjb-nav a[aria-current] { color: var(--a-heading) !important; }
+
+/* Profile and /now (omg.lol terminal-land theme, which colors and fonts every element with *) */
+main.h-card, main.h-card p, main.h-card li, main.h-card #bio, #profile-items, #footer { color: var(--a-text) !important; }
+main.h-card * { color: inherit; }
+main.h-card *:not(i) { font-family: var(--a-mono) !important; }
+main.h-card a:link, main.h-card a:visited { border-bottom-color: var(--a-border) !important; }
+#verification { border: 0 !important; }
+#profile-picture { border: 3px solid var(--a-border) !important; box-shadow: 0 0 28px var(--a-glow) !important; }
+/* The platform makes it 8.7em tall; keep that size but shrink with the screen below ~400px, and
+   hold its square while it loads. */
+#profile-picture { width: min(8.7em, 35vw); height: auto; aspect-ratio: 1; object-fit: cover; }
+#footer .prami-logo { aspect-ratio: 1; }
+.metadata, .metadata i { color: var(--a-muted) !important; }
+main.h-card h2 i, main.h-card h3 i, main.h-card li i, .omg-verified { color: var(--a-accent) !important; }
+
+/* Statuslog */
+#info #bio, a.card {
+	background: var(--a-panel) !important;
+	border: 1px solid var(--a-line) !important;
+	box-shadow: 0 0 24px rgb(255 95 26 / 0.15) !important;
+}
+#info #bio, #info #bio p, a.card .box, a.card p, a.card small, a.card .box i { color: var(--a-text) !important; }
+a.card .box { background: transparent !important; }
+a.card small, a.card small i { color: var(--a-muted) !important; }
+/* Status emoji are square pictures sized only by width; hold their square while they load. */
+img[src*="/fluentui-emoji"] { aspect-ratio: 1; }
+a.card:hover { border-color: var(--a-border) !important; }
+a.card .author, #info .button { font-family: var(--a-mono) !important; }
+#info .button { background: var(--a-panel) !important; border: 1px solid var(--a-border) !important; color: var(--a-link) !important; }
+
+/* Journal (Wordwrap) */
+body.wordwrap-site {
+	--bg-color: var(--a-bg);
+	--text-color: var(--a-text);
+	--accent-color: var(--a-link);
+	max-width: 46rem;
+	padding: 0 1.25rem 4rem;
+}
+.wordwrap-site .entry-text, .wordwrap-site .bio-text { font-family: var(--a-mono) !important; }
+.wordwrap-site #site-header { border-bottom: 1px dashed var(--a-border); }
+.wordwrap-site #bio { border-bottom: 1px dashed var(--a-border); margin-bottom: 2rem; }
+.wordwrap-site .bio-text { white-space: pre-wrap; }
+.wordwrap-site #site-footer { border-top: 1px dashed var(--a-border); color: var(--a-muted); font-size: 0.9rem; }
+.wordwrap-site #site-title { font-weight: bold; }
+.wordwrap-site #site-title a { color: var(--a-heading) !important; text-decoration: none !important; }
+.wordwrap-site #site-title .avatar { border: 2px solid var(--a-border); box-shadow: 0 0 18px var(--a-glow); }
+.wordwrap-site .entry { border-bottom: 1px dashed var(--a-border); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+.wordwrap-site .entry > h2.entry-date { font-size: 1rem; }
+.wordwrap-site .entry > h2.entry-date::before { content: "## "; color: var(--a-accent); }
+.wordwrap-site .entry > h2.entry-date a { color: var(--a-muted) !important; text-decoration: none !important; }
+:root .pagefind-ui {
+	--pagefind-ui-primary: var(--a-link);
+	--pagefind-ui-text: var(--a-text);
+	--pagefind-ui-background: var(--a-panel);
+	--pagefind-ui-border: var(--a-border);
+	--pagefind-ui-tag: var(--a-line);
+}
+
+/* Weblog (our templates in omglol/) */
+body.adjb-weblog { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+.adjb-weblog header { border-bottom: 1px dashed var(--a-border); margin-bottom: 2rem; }
+.adjb-weblog .weblog-title { font-size: 1.5rem; }
+.adjb-weblog .weblog-title a { color: var(--a-heading) !important; text-decoration: none !important; }
+.adjb-weblog main img { max-width: 100%; height: auto; border: 2px solid var(--a-border); }
+.adjb-weblog pre { background: #140714; border: 1px solid var(--a-line); padding: 1rem; overflow-x: auto; }
+.adjb-weblog pre code { border: 0; padding: 0; }
+.adjb-weblog .post-info, .adjb-weblog .post-tags { color: var(--a-muted); font-size: 0.9rem; }
+.adjb-weblog footer { border-top: 1px dashed var(--a-border); margin-top: 3rem; color: var(--a-muted); font-size: 0.9rem; }
+
+/* term.adjb.lol (its terminal window layout lives in that repo) */
+body.terminal {
+	--background: var(--a-bg);
+	--foreground: var(--a-text);
+	--accent: var(--a-link);
+	max-width: 80ch;
+	margin: 0 auto;
+	padding: 0 1rem 3rem;
+}

@@ -6,8 +6,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build:css": "lightningcss src/assets/css/terminal.css --minify --output-file src/assets/css/terminal.min.css",
-    "build": "npm run build:css && eleventy",
-    "start": "npm run build:css && eleventy --serve"
+    "build:omglol": "node scripts/build-omglol.mjs",
+    "build": "npm run build:css && npm run build:omglol && eleventy",
+    "start": "npm run build:css && npm run build:omglol && eleventy --serve"
   },
   "keywords": [],
   "author": "",
@@ -20,6 +21,7 @@
     "terminal.css": "0.7.5"
   },
   "devDependencies": {
+    "esbuild": "0.25.12",
     "lightningcss-cli": "1.31.1"
   },
   "engines": {
